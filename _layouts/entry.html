@@ -1,0 +1,10 @@
+---
+layout: base
+---
+<main class="shell article" id="content">
+  <article>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.date %}<p class="muted">{{ page.date | date: "%Y-%m-%d" }}</p>{% endif %}
+    {{ content }}
+  </article>
+</main>

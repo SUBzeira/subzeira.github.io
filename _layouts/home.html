@@ -1,15 +1,46 @@
-<!doctype html>
-<html lang="{{ site.lang }}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.title | escape }}</title>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-</head>
-<body>
-  <main class="wrapper">
+---
+layout: base
+---
+<header class="masthead">
+  <div class="shell">
     <h1>{{ site.title | escape }}</h1>
-    {{ content }}
-  </main>
-</body>
-</html>
+  </div>
+</header>
+<main class="shell sections" id="content">
+  <section id="blog" aria-labelledby="blog-title">
+    <h2 id="blog-title">博客</h2>
+    {% assign entries = site.posts %}
+    {% include entries.html entries=entries empty="还没有博客文章。" %}
+  </section>
+  <section id="reading" aria-labelledby="reading-title">
+    <h2 id="reading-title">读书笔记</h2>
+    {% assign entries = site.notes | sort: "date" | reverse %}
+    {% include entries.html entries=entries empty="还没有读书笔记。" %}
+  </section>
+  <section id="check-ins" aria-labelledby="check-ins-title">
+    <h2 id="check-ins-title">打卡记录</h2>
+    <form id="habit-form" class="entry-form">
+      <label>打卡项目
+        <input name="habit" type="text" maxlength="60" placeholder="例如：阅读" required>
+      </label>
+      <button type="submit">添加项目</button>
+    </form>
+    <ul id="habit-list" class="rows"></ul>
+  </section>
+  <section id="countdowns" aria-labelledby="countdowns-title">
+    <h2 id="countdowns-title">倒计时记录</h2>
+    <form id="event-form" class="entry-form">
+      <label>事项
+        <input name="event" type="text" maxlength="60" placeholder="例如：出发旅行" required>
+      </label>
+      <label>目标日期
+        <input name="date" type="date" min="1900-01-01" max="9999-12-31" required>
+      </label>
+      <button type="submit">添加倒计时</button>
+    </form>
+    <ul id="event-list" class="rows"></ul>
+  </section>
+  <p id="storage-status" class="muted" role="status">打卡和倒计时保存在此浏览器。</p>
+  <noscript><p>打卡和倒计时需要启用 JavaScript。</p></noscript>
+</main>
+<script src="{{ '/assets/js/records.js' | relative_url }}" defer></script>
