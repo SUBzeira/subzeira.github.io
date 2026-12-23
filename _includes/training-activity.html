@@ -1,0 +1,86 @@
+{% assign training = site.data.training %}
+{% if training.updated_on %}<p class="activity-updated">更新于 <time>{{ training.updated_on | escape }}</time></p>{% endif %}
+{% if training.sessions.size > 0 %}
+  {% assign sessions = training.sessions | sort: "date" | reverse %}
+  {% assign minutes = 0 %}
+  {% assign reported = 0 %}
+  {% assign sets = 0 %}
+  {% assign sets_reported = 0 %}
+  {% for session in sessions %}
+    {% if session.minutes != nil %}
+      {% assign minutes = minutes | plus: session.minutes %}
+      {% assign reported = reported | plus: 1 %}
+    {% endif %}
+    {% for exercise in session.exercises %}
+      {% if exercise.sets.size > 0 %}
+        {% assign sets = sets | plus: exercise.sets.size %}
+        {% assign sets_reported = 1 %}
+      {% elsif exercise.set_count != nil %}
+        {% assign sets = sets | plus: exercise.set_count %}
+        {% assign sets_reported = 1 %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+  <dl class="activity-totals">
+    <div><dt>公开训练</dt><dd>{{ sessions.size }} <small>次</small></dd></div>
+    {% if reported > 0 %}<div><dt>已记录时长 · {{ reported }} 次</dt><dd>{{ minutes }} <small>分钟</small></dd></div>{% endif %}
+    {% if sets_reported > 0 %}<div><dt>已记录的组数</dt><dd>{{ sets }} <small>组</small></dd></div>{% endif %}
+  </dl>
+  <section class="activity-band" aria-labelledby="training-history">
+    <h2 id="training-history">训练日志</h2>
+    {% for session in sessions %}
+    <details class="training-session">
+      <summary>
+        <time datetime="{{ session.date | escape }}">{{ session.date | escape }}</time>
+        <strong>{{ session.title | escape }}</strong>
+        {% if session.minutes != nil %}<span>{{ session.minutes }} 分钟</span>{% endif %}
+      </summary>
+      <div class="session-body">
+        {% if session.focus or session.distance_km != nil or session.volume_kg != nil or session.calories_kcal != nil or session.avg_hr_bpm != nil or session.max_hr_bpm != nil %}
+        <ul class="session-metrics">
+          {% if session.focus %}<li>{{ session.focus | escape }}</li>{% endif %}
+          {% if session.distance_km != nil %}<li>{{ session.distance_km }} 公里</li>{% endif %}
+          {% if session.volume_kg != nil %}<li>训练总量 {{ session.volume_kg }} 公斤</li>{% endif %}
+          {% if session.calories_kcal != nil %}<li>消耗 {{ session.calories_kcal }} 千卡</li>{% endif %}
+          {% if session.avg_hr_bpm != nil %}<li>平均心率 {{ session.avg_hr_bpm }} 次/分</li>{% endif %}
+          {% if session.max_hr_bpm != nil %}<li>最高心率 {{ session.max_hr_bpm }} 次/分</li>{% endif %}
+        </ul>
+        {% endif %}
+        {% if session.note %}<p class="session-note">{{ session.note | escape }}</p>{% endif %}
+        {% if session.exercises.size > 0 %}
+        <ol class="exercise-list">
+          {% for exercise in session.exercises %}
+          <li>
+            <h3>{{ exercise.name | escape }}</h3>
+            <p class="activity-meta">
+              {% unless exercise.sets.size > 0 %}{% if exercise.set_count != nil %}{{ exercise.set_count }} 组{% endif %}{% endunless %}
+              {% if exercise.note %}{{ exercise.note | escape }}{% endif %}
+            </p>
+            {% if exercise.sets.size > 0 %}
+            <ol class="set-list">
+              {% for set in exercise.sets %}
+              <li>
+                <span class="set-number">第 {{ forloop.index }} 组</span>
+                {% if set.weight_kg != nil %}<span>{{ set.weight_kg }} 公斤</span>{% endif %}
+                {% if set.reps != nil %}<span>{{ set.reps }} 次</span>{% endif %}
+                {% if set.seconds != nil %}<span>{{ set.seconds }} 秒</span>{% endif %}
+                {% if set.distance_m != nil %}<span>{{ set.distance_m }} 米</span>{% endif %}
+                {% if set.rpe != nil %}<span>RPE {{ set.rpe }}</span>{% endif %}
+                {% if set.rest_seconds != nil %}<span>组间休息 {{ set.rest_seconds }} 秒</span>{% endif %}
+                {% if set.note %}<span>{{ set.note | escape }}</span>{% endif %}
+              </li>
+              {% endfor %}
+            </ol>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+        {% endif %}
+        {% if session.entry %}<a href="{{ session.entry | relative_url }}">训练手记</a>{% endif %}
+      </div>
+    </details>
+    {% endfor %}
+  </section>
+{% else %}
+<p class="empty activity-empty">暂无公开的训练记录。</p>
+{% endif %}

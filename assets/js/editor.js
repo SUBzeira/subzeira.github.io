@@ -11,8 +11,11 @@
   const markdown = window.markdownit({ html: false });
   const markupCheck = window.markdownit({ html: true });
   markdown.renderer.rules.image = () => "[图片]";
-  const draftKey = "n0moretosay-editor-v1";
-  const fieldNames = ["section", "date", "title", "summary", "book", "author", "body"];
+  const requestedBook = new URLSearchParams(location.search).get("book");
+  const selectedBook = Array.from(document.querySelectorAll("[data-public-book]"))
+    .find(book => book.dataset.publicBook === requestedBook);
+  const draftKey = "n0moretosay-editor-v1" + (selectedBook ? ":" + selectedBook.dataset.publicBook : "");
+  const fieldNames = ["section", "date", "title", "summary", "book", "author", "reading_kind", "body"];
   const imageTypes = new Map([
     ["image/jpeg", "jpg"], ["image/png", "png"], ["image/webp", "webp"],
     ["image/avif", "avif"], ["image/gif", "gif"]
@@ -41,8 +44,17 @@
     }
   }
 
-  function restoreDraft() {
+  function setDefaults() {
     fields.date.value = today();
+    if (selectedBook) {
+      fields.section.value = "reading";
+      fields.book.value = selectedBook.dataset.title;
+      fields.author.value = selectedBook.dataset.author;
+    }
+  }
+
+  function restoreDraft() {
+    setDefaults();
     try {
       const saved = JSON.parse(localStorage.getItem(draftKey));
       if (!saved) return;
@@ -86,6 +98,10 @@
     if (data.section === "reading") {
       for (const name of ["book", "author"]) {
         if (data[name].trim()) metadata[name] = data[name].trim();
+      }
+      metadata.reading_kind = data.reading_kind;
+      if (selectedBook && selectedBook.dataset.title === data.book.trim()) {
+        metadata.book_id = selectedBook.dataset.publicBook;
       }
     }
     if (paths.length) metadata.cover = "/" + paths[0];
@@ -214,7 +230,7 @@
       } catch {
         // The GitHub commit has already succeeded.
       }
-      fields.date.value = today();
+      setDefaults();
       renderPreview();
       renderPhotos();
       status.textContent = "已提交到 GitHub，网站更新后即可看到。";

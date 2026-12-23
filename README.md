@@ -8,13 +8,15 @@
 2. 发布前预览。在 GitHub 创建仅授权此仓库的细粒度访问令牌，开启 `Contents: Read and write` 权限，将令牌填入发布授权。文字草稿保存在当前浏览器。
 3. 点击「发布文章」。文章与照片会一起提交到 `main`，站点随后构建。只发布愿意公开的内容。
 
+另一台电脑、脚本或 Skill 推送内容时，按[自动发布规范](PUBLISHING.md)组织文件。
+
 也可以直接在仓库创建 `_entries/唯一名称.md`，按以下格式填写。
 
 ```markdown
 ---
 title: "文章标题"
 section: reading
-date: 2026-12-23
+date: "2026-12-23"
 summary: "显示在首页和栏目页的一句话摘要"
 book: "书名"
 author: "作者"

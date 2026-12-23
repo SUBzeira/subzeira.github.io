@@ -6,6 +6,13 @@ layout: base
   <article class="prose">
     <header class="entry-header">
       {% if section %}<a class="back-link" href="{{ section.url | relative_url }}">← {{ section.title | escape }}</a>{% endif %}
+      {% if page.section == "reading" %}
+        {% case page.reading_kind %}
+          {% when "reflection" %}<p class="activity-meta">心得</p>
+          {% when "review" %}<p class="activity-meta">书评</p>
+          {% when "comment" %}<p class="activity-meta">短评</p>
+        {% endcase %}
+      {% endif %}
       <h1>{{ page.title | escape }}</h1>
       {% if page.book %}<p class="book">{{ page.book | escape }}{% if page.author %} · {{ page.author | escape }}{% endif %}</p>{% endif %}
       {% if page.date %}<time class="date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% endif %}

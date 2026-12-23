@@ -1,0 +1,56 @@
+{% assign reading = site.data.reading %}
+{% if reading.updated_on %}<p class="activity-updated">更新于 <time>{{ reading.updated_on | escape }}</time></p>{% endif %}
+{% if reading.days.size > 0 %}
+  {% assign days = reading.days | sort: "date" | reverse %}
+  {% assign minutes = 0 %}
+  {% assign active_days = 0 %}
+  {% for day in days %}
+    {% assign minutes = minutes | plus: day.minutes %}
+    {% if day.minutes > 0 %}{% assign active_days = active_days | plus: 1 %}{% endif %}
+  {% endfor %}
+  <dl class="activity-totals">
+    <div><dt>公开记录时长</dt><dd>{{ minutes }} <small>分钟</small></dd></div>
+    <div><dt>有阅读的天数</dt><dd>{{ active_days }} <small>天</small></dd></div>
+    <div><dt>最近记录</dt><dd>{{ days.first.minutes }} <small>分钟</small></dd></div>
+  </dl>
+  {% assign recent_days = days | slice: 0, 14 | reverse %}
+  {% assign max_minutes = recent_days | map: "minutes" | sort | last | at_least: 1 %}
+  <section class="activity-band" aria-labelledby="reading-daily">
+    <h2 id="reading-daily">每日阅读时长</h2>
+    <ul class="reading-bars">
+      {% for day in recent_days %}
+      <li>
+        <time datetime="{{ day.date | escape }}">{{ day.date | date: "%m.%d" }}</time>
+        <meter min="0" max="{{ max_minutes }}" value="{{ day.minutes }}" aria-label="{{ day.date | escape }} 阅读 {{ day.minutes }} 分钟"></meter>
+        <span>{{ day.minutes }} 分钟</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <details class="activity-details">
+      <summary>查看每日明细</summary>
+      {% for day in days %}
+      <div class="reading-day">
+        <p><time>{{ day.date | escape }}</time> · {{ day.minutes }} 分钟</p>
+        {% if day.books.size > 0 %}
+        <ul>
+          {% for book in day.books %}
+          <li>{{ book.title | escape }}{% if book.minutes != nil %} · {{ book.minutes }} 分钟{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </details>
+  </section>
+{% endif %}
+{% if reading.current_books.size > 0 %}
+  {% assign books = reading.current_books | sort: "updated_on" | reverse %}
+  {% include reading-books.html books=books heading="最近在读" id="reading-current" %}
+{% endif %}
+{% if reading.finished_books.size > 0 %}
+  {% assign books = reading.finished_books | sort: "finished_on" | reverse %}
+  {% include reading-books.html books=books heading="最近读完" id="reading-finished" %}
+{% endif %}
+{% unless reading.days.size > 0 or reading.current_books.size > 0 or reading.finished_books.size > 0 %}
+<p class="empty activity-empty">暂无公开的阅读时长和书目。</p>
+{% endunless %}

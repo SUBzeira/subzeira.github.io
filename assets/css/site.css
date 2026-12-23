@@ -49,6 +49,60 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .photo-frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 300ms ease; }
 .chronicle-link:hover img { transform: scale(1.03); }
 .site-footer { border-top: 1px solid var(--rule); margin-top: auto; font-size: 13px; background: #e5ece3; }
+
+.activity-updated { margin-bottom: 18px; color: var(--quiet); font-size: 13px; }
+.activity-totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 24px; margin: 22px 0 36px; }
+.activity-totals > div { padding-block: 12px; border-block: 1px solid var(--rule); }
+.activity-totals dt, .activity-meta { color: var(--quiet); font-size: 13px; overflow-wrap: anywhere; }
+.activity-totals dd { margin: 4px 0 0; font: 400 36px/1.1 var(--serif); overflow-wrap: anywhere; }
+.activity-totals small { font: 13px var(--sans); }
+.activity-band { margin-block: 32px; max-width: 100%; }
+.activity-band h2, .activity-archive { margin-block: 0 16px; font-size: 28px; }
+.activity-archive { margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.activity-empty { margin-block: 24px; }
+
+.reading-bars, .books, .session-metrics, .exercise-list, .set-list { margin: 0; padding: 0; list-style: none; }
+.reading-bars { display: grid; gap: 3px; max-width: 680px; }
+.reading-bars li { display: grid; grid-template-columns: 4ch 1fr max-content; gap: 10px; align-items: center; font-size: 13px; }
+.reading-bars meter { width: 100%; height: 13px; }
+.reading-bars meter::-webkit-meter-bar { border: 0; border-radius: 2px; background: var(--rule); }
+.reading-bars meter::-webkit-meter-optimum-value { background: #3a715b; }
+.reading-bars meter::-moz-meter-bar { background: #3a715b; }
+.activity-details { margin-top: 14px; }
+.activity-details summary, .training-session summary { cursor: pointer; padding-block: 10px; }
+.reading-day { padding-block: 8px; border-bottom: 1px solid var(--rule); }
+.reading-day ul { margin: 3px 0 0; }
+
+.books { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 20px; }
+.book-record { display: flex; gap: 13px; align-items: flex-start; padding-block: 12px; border-top: 1px solid var(--rule); }
+.book-record > div { flex: 1; min-width: 0; }
+.book-record h3, .exercise-list h3 { font-size: 22px; }
+.book-cover { flex: 0 0 64px; width: 64px; aspect-ratio: 2 / 3; object-fit: contain; }
+.book-progress { display: grid; gap: 3px; margin-block: 5px; font-size: 13px; }
+.book-progress progress { width: 100%; accent-color: #3a715b; }
+.book-notes { padding-inline-start: 17px; margin-block: 5px; overflow-wrap: anywhere; }
+.book-write { display: inline-block; margin-top: 5px; font-size: 13px; }
+
+.training-session { border-top: 1px solid var(--rule); }
+.training-session summary { overflow-wrap: anywhere; }
+.training-session summary time { margin-inline-end: 10px; font-variant-numeric: tabular-nums; }
+.training-session summary > span { margin-inline-start: 8px; color: var(--quiet); }
+.session-body { padding: 5px 0 17px; }
+.session-metrics, .set-list li { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.session-metrics, .session-note { margin-bottom: 12px; }
+.exercise-list > li { padding-block: 10px; border-bottom: 1px solid var(--rule); }
+.set-list li { padding-block: 5px; }
+.set-list li > span { overflow-wrap: anywhere; }
+.set-number { color: var(--quiet); }
+.session-body > a { display: inline-block; margin-top: 9px; }
+@media (max-width: 800px) {
+  .books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 530px) {
+  .books { grid-template-columns: 1fr; }
+  .activity-totals { gap: 8px; }
+  .activity-totals dd { font-size: 28px; }
+}
 .footer-inner { padding-block: 15px; }
 
 .archive { min-height: 65svh; padding-block: 62px 80px; }

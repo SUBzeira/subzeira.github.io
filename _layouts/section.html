@@ -9,6 +9,14 @@ layout: base
     <h1>{{ section.title | escape }}</h1>
     <p>{{ section.subtitle | escape }}</p>
   </header>
+  {% if section.key == "reading" %}
+    {% include reading-activity.html %}
+  {% elsif section.key == "training" %}
+    {% include training-activity.html %}
+  {% endif %}
+  {% if section.key == "reading" or section.key == "training" %}
+    <h2 class="activity-archive">{% if section.key == "reading" %}读后感{% else %}训练手记{% endif %}</h2>
+  {% endif %}
   {% if items.size > 0 %}
     <div class="{% if section.key == 'photos' %}album-grid{% else %}archive-list{% endif %}">
       {% for item in items %}

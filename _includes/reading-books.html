@@ -1,0 +1,35 @@
+<section class="activity-band" aria-labelledby="{{ include.id }}">
+  <h2 id="{{ include.id }}">{{ include.heading }}</h2>
+  <ul class="books">
+    {% for book in include.books %}
+    <li class="book-record">
+      {% if book.cover %}<img class="book-cover" src="{{ book.cover | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}
+      <div>
+        <h3>{{ book.title | escape }}</h3>
+        {% if book.author %}<p class="activity-meta">{{ book.author | escape }}</p>{% endif %}
+        {% if book.progress_percent != nil %}
+          <label class="book-progress"><span>阅读进度 {{ book.progress_percent }}%</span>
+            <progress max="100" value="{{ book.progress_percent }}"></progress>
+          </label>
+        {% endif %}
+        {% if book.minutes != nil %}<p class="activity-meta">已读 {{ book.minutes }} 分钟</p>{% endif %}
+        {% if book.started_on %}<p class="activity-meta">开始于 <time>{{ book.started_on | escape }}</time></p>{% endif %}
+        {% if book.finished_on %}<p class="activity-meta">读完于 <time>{{ book.finished_on | escape }}</time></p>
+        {% elsif book.updated_on %}<p class="activity-meta">读到 <time>{{ book.updated_on | escape }}</time></p>{% endif %}
+        {% if book.entry %}<a href="{{ book.entry | relative_url }}">读后感</a>{% endif %}
+        {% if book.id %}
+          {% assign book_items = site.entries | where: "section", "reading" | where: "book_id", book.id | sort: "date" | reverse %}
+          {% if book_items.size > 0 %}
+          <ul class="book-notes">
+            {% for item in book_items %}
+            <li><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          <a class="book-write" href="{{ '/write/' | relative_url }}?book={{ book.id | url_encode }}">写心得或短评</a>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
