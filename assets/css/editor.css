@@ -1,0 +1,26 @@
+.editor { max-width: 790px; padding-block: 42px 64px; min-height: 70svh; }
+.editor h1 { margin-bottom: 24px; font-size: 46px; }
+.editor form, .editor label { display: grid; gap: 8px; }
+.editor form { gap: 17px; }
+.editor-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.editor [hidden] { display: none; }
+.editor input, .editor select, .editor textarea {
+  min-width: 0; width: 100%; padding: 9px 11px; border: 1px solid #a6b7aa;
+  border-radius: 6px; font: inherit; color: inherit; background: #fff;
+}
+.editor textarea { resize: vertical; }
+.editor small, #editor-status, #editor-auth p { color: var(--quiet); font-size: 13px; }
+.editor :is(input, select, textarea, button, summary):focus-visible { outline: 2px solid #3a715b; outline-offset: 2px; }
+.editor details { padding-block: 10px; border-block-start: 1px solid var(--rule); }
+.editor details > :not(summary) { margin-top: 10px; }
+.editor summary { cursor: pointer; }
+.editor-photos { display: flex; gap: 10px; flex-wrap: wrap; }
+.editor-photos:empty { display: none; }
+.editor-photos img { width: 100px; height: 75px; border-radius: 4px; object-fit: cover; }
+.editor-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.editor button { padding: 9px 17px; border: 1px solid var(--ink); border-radius: 6px; font: inherit; color: #fff; background: var(--ink); cursor: pointer; }
+.editor button:disabled { opacity: .65; cursor: wait; }
+@media (max-width: 420px) {
+  .editor h1 { font-size: 38px; }
+  .editor-fields { grid-template-columns: 1fr; }
+}

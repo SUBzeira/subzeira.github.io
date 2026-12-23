@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Noto+Serif+SC:wght@400;500&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if page.url == '/write/' %}<link rel="stylesheet" href="{{ '/assets/css/editor.css' | relative_url }}">{% endif %}
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -25,9 +26,9 @@
   {{ content }}
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
       <div>
-        <a href="https://github.com/N0MoreToSay/n0moretosay.github.io/new/main?filename=_entries%2F">写文章 ↗</a>
+        <a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>
+        <a href="{{ '/write/' | relative_url }}">写文章</a>
         <a href="https://github.com/N0MoreToSay/n0moretosay.github.io#发布">发布指南 ↗</a>
       </div>
     </div>

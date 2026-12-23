@@ -1,0 +1,44 @@
+---
+layout: base
+title: 写文章
+permalink: /write/
+---
+<main class="shell editor" id="main" data-editor>
+  <h1>写文章</h1>
+  <form id="editor-form">
+    <div class="editor-fields">
+      <label>栏目<select name="section">
+        {% for section in site.data.sections %}
+        <option value="{{ section.key }}">{{ section.title | escape }}</option>
+        {% endfor %}
+      </select></label>
+      <label>发布日期<input name="date" type="date" required></label>
+    </div>
+    <label>标题<input name="title" maxlength="150" required></label>
+    <label>摘要<input name="summary" maxlength="240"></label>
+    <div class="editor-fields" id="book-fields" hidden>
+      <label>书名<input name="book" maxlength="150"></label>
+      <label>作者<input name="author" maxlength="100"></label>
+    </div>
+    <label>正文 <small>Markdown</small><textarea name="body" rows="13"></textarea></label>
+    <label>配图<input name="images" type="file" accept=".jpg,.jpeg,.png,.webp,.avif,.gif" multiple></label>
+    <div class="editor-photos" id="editor-photos"></div>
+    <details>
+      <summary>预览</summary>
+      <article id="editor-preview" class="prose"></article>
+    </details>
+    <details id="editor-auth">
+      <summary>GitHub 发布授权</summary>
+      <label>GitHub 访问令牌<input id="github-token" type="password" autocomplete="off" spellcheck="false"></label>
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建令牌 ↗</a>
+      <p>只授权此站仓库，仓库权限选「Contents · Read and write」。令牌仅用于本次发布。</p>
+    </details>
+    <div class="editor-actions">
+      <button type="submit">发布文章</button>
+      <p id="editor-status" role="status">文字草稿保存在当前浏览器。刷新后需重新选择照片。</p>
+    </div>
+  </form>
+  <noscript><p>写作和发布需要启用 JavaScript。</p></noscript>
+</main>
+<script defer src="{{ '/assets/vendor/markdown-it.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/editor.js' | relative_url }}"></script>

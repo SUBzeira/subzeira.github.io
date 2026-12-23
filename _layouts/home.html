@@ -2,15 +2,12 @@
 layout: base
 ---
 <main id="main">
-  <header class="cover">
+  <div class="cover">
     <img src="{{ '/assets/images/cover.jpg' | relative_url }}" alt="" fetchpriority="high" decoding="async">
-    <div class="shell cover-inner">
-      <h1>{{ site.title | escape }}</h1>
-    </div>
-  </header>
+  </div>
   {% assign all_entries = site.entries | concat: site.notes | concat: site.posts %}
   <div class="shell home-content">
-    <h2 class="latest-heading">最近更新</h2>
+    <h1 class="latest-heading">最近更新</h1>
     <div class="section-grid">
       {% for section in site.data.sections %}
         {% assign items = all_entries | where: "section", section.key | sort: "date" | reverse %}
@@ -20,7 +17,7 @@ layout: base
             {% assign latest = items | first %}
             {% include chronicle-card.html item=latest thumbnail=true heading="h4" %}
           {% else %}
-            <p class="empty">{{ section.empty | escape }}</p>
+            <p class="empty">{{ section.subtitle | escape }}</p>
           {% endif %}
         </section>
       {% endfor %}
