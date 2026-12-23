@@ -3,23 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f3">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Noto+Serif+SC:wght@400;500&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
-<body class="journal">
+<body>
+  <a class="skip" href="#main">跳到正文</a>
   <header class="site-header">
-    <nav class="shell" aria-label="站点导航">
-      <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-      <div class="nav-links">
-        <a href="{{ '/' | relative_url }}#blog">博客</a>
-        <a href="{{ '/' | relative_url }}#reading">读书笔记</a>
-        <a href="{{ '/' | relative_url }}#check-ins">打卡</a>
-        <a href="{{ '/' | relative_url }}#countdowns">倒计时</a>
-      </div>
-    </nav>
+    <div class="shell header-inner">
+      <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+      <nav aria-label="栏目">
+        {% for section in site.data.sections %}
+        <a href="{{ section.url | relative_url }}"{% if page.section == section.key %} aria-current="{% if page.url == section.url %}page{% else %}location{% endif %}"{% endif %}>{{ section.title | escape }}</a>
+        {% endfor %}
+      </nav>
+    </div>
   </header>
   {{ content }}
-  <footer class="shell site-footer"><a href="https://github.com/N0MoreToSay">GitHub ↗</a></footer>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+      <div>
+        <a href="https://github.com/N0MoreToSay/n0moretosay.github.io/new/main?filename=_entries%2F">写文章 ↗</a>
+        <a href="https://github.com/N0MoreToSay/n0moretosay.github.io#发布">发布指南 ↗</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

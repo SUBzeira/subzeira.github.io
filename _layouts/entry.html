@@ -1,10 +1,28 @@
 ---
 layout: base
 ---
-<main class="shell article" id="content">
-  <article>
-    <h1>{{ page.title | escape }}</h1>
-    {% if page.date %}<p class="muted">{{ page.date | date: "%Y-%m-%d" }}</p>{% endif %}
+{% assign section = site.data.sections | where: "key", page.section | first %}
+<main id="main" class="shell reading">
+  <article class="prose">
+    <header class="entry-header">
+      {% if section %}<a class="back-link" href="{{ section.url | relative_url }}">← {{ section.title | escape }}</a>{% endif %}
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.book %}<p class="book">{{ page.book | escape }}{% if page.author %} · {{ page.author | escape }}{% endif %}</p>{% endif %}
+      {% if page.date %}<time class="date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time>{% endif %}
+    </header>
+    {% if page.cover %}
+    <figure class="entry-cover"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: '' | escape }}" decoding="async"></figure>
+    {% endif %}
     {{ content }}
+    {% if page.photos %}
+    <div class="photo-gallery">
+      {% for photo in page.photos %}
+      <figure>
+        <a href="{{ photo.src | relative_url }}"><img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | default: '查看照片原图' | escape }}" loading="lazy" decoding="async"></a>
+        {% if photo.caption %}<figcaption>{{ photo.caption | escape }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
   </article>
 </main>

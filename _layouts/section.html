@@ -1,0 +1,21 @@
+---
+layout: base
+---
+{% assign section = site.data.sections | where: "key", page.section | first %}
+{% assign all_entries = site.entries | concat: site.notes | concat: site.posts %}
+{% assign items = all_entries | where: "section", section.key | sort: "date" | reverse %}
+<main id="main" class="shell archive">
+  <header class="archive-header">
+    <h1>{{ section.title | escape }}</h1>
+    <p>{{ section.subtitle | escape }}</p>
+  </header>
+  {% if items.size > 0 %}
+    <div class="{% if section.key == 'photos' %}album-grid{% else %}archive-list{% endif %}">
+      {% for item in items %}
+        {% include chronicle-card.html item=item thumbnail=true %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">{{ section.empty | escape }}</p>
+  {% endif %}
+</main>

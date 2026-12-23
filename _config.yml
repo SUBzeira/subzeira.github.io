@@ -1,21 +1,31 @@
-theme: jekyll-theme-minimal
 title: N0MoreToSay
 lang: zh-CN
 url: https://n0moretosay.github.io
 baseurl: ""
-permalink: /blog/:year/:month/:day/:title/
 collections:
+  entries:
+    output: true
+    permalink: /entries/:name/
   notes:
     output: true
     permalink: /reading/:name/
+permalink: /blog/:year/:month/:day/:title/
 defaults:
+  - scope:
+      path: ""
+      type: entries
+    values:
+      layout: entry
+      section: journal
   - scope:
       path: ""
       type: posts
     values:
       layout: entry
+      section: journal
   - scope:
       path: ""
       type: notes
     values:
       layout: entry
+      section: reading

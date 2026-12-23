@@ -1,0 +1,13 @@
+<article class="chronicle">
+  <a href="{{ include.item.url | relative_url }}" class="chronicle-link">
+    {% if include.thumbnail and include.item.cover %}
+    <div class="photo-frame">
+      <img src="{{ include.item.cover | relative_url }}" alt="{{ include.item.cover_alt | default: '' | escape }}" loading="lazy" decoding="async">
+    </div>
+    {% endif %}
+    {% assign heading = include.heading | default: 'h3' %}
+    <{{ heading }}>{{ include.item.title | escape }} <span aria-hidden="true">↗</span></{{ heading }}>
+  </a>
+  {% if include.item.date %}<time class="date" datetime="{{ include.item.date | date: '%Y-%m-%d' }}">{{ include.item.date | date: "%Y.%m.%d" }}</time>{% endif %}
+  {% if include.item.summary %}<p>{{ include.item.summary | escape }}</p>{% endif %}
+</article>
